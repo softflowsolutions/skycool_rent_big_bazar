@@ -2,30 +2,22 @@
  * Homepage Promotional Banners
  * ============================
  *
- * The `<BannerCarousel />` now shows clean product photos with NO
- * overlay text or CTA button — those would be baked into the source
- * image, not rendered by the carousel. Pick images that already
- * look clean on their own (the existing /images/products/ set works).
- *
- * Title/subtitle/cta fields are kept here for future use (e.g. an
- * overlay layer that you can toggle on with one prop change).
+ * Wide promotional banners sourced from `public/banner/` (rendered inside
+ * `<BannerCarousel />` with aspect-[20/7] matching the ~2.85:1 artwork).
+ * Each banner links to its corresponding rental, service, or partner page.
  */
 
 export interface Banner {
   /** Unique stable id used as React key. */
   id: string;
-  /** Background image URL — should be a clean product photo. */
+  /** Banner image URL from /banner/. */
   image: string;
-  /** Headline — not currently rendered. Kept for future overlay toggle. */
-  title?: string;
-  /** Supporting copy — not currently rendered. */
+  /** Accessible title / alt text. */
+  title: string;
+  /** Supporting description. */
   subtitle?: string;
-  /** CTA button label — not currently rendered. */
-  ctaText?: string;
-  /** CTA button link — not currently rendered. */
+  /** CTA button link when the banner is clicked. */
   ctaLink?: string;
-  /** Optional badge — not currently rendered. */
-  badge?: string;
 }
 
 /**
@@ -35,49 +27,80 @@ export const BANNER_AUTOPLAY_MS = 4500;
 
 export const BANNERS: Banner[] = [
   {
-    id: 'summer-sale-2026',
-    image: '/images/product_images_v2/AC/1.5%20ton%20split.png',
-    title: 'Summer Sale 2026',
-    subtitle:
-      'Cool your home for less. Get up to 30% off on AC rentals this summer.',
-    ctaText: 'Rent Now',
+    id: 'ac-rental-welcome-offer',
+    image: '/banner/AC%20Rental%20Welcome%20Offer.png',
+    title: 'All Types of AC on Rent — Welcome Offer by RentBigBazar',
+    subtitle: 'Split AC, Window AC, Portable AC, Tower AC & Cassette AC on rent.',
     ctaLink: '/rent/air-conditioners',
-    badge: 'Limited Time',
   },
   {
-    id: 'cooler-deals',
-    image: '/images/product_images_v2/cooler/80L.png',
-    title: 'Desert & Jumbo Coolers',
-    subtitle: 'Air Coolers from 20L to 120L on daily and monthly rental plans.',
-    ctaText: 'Explore Coolers',
+    id: 'complete-ac-solutions',
+    image: '/banner/Complete%20AC%20Solutions%20by%20RENTBIGBAZAR.png',
+    title: 'Complete AC Solutions — Repair, Installation, Maintenance & AMC Services',
+    subtitle: 'Skilled technicians, on-time service, affordable pricing & 24x7 support.',
+    ctaLink: '/service/air-conditioners',
+  },
+  {
+    id: 'cooler-rentals-summer-offer',
+    image: '/banner/Cooler%20Rentals%20Summer%20Offer%20Banner.png',
+    title: 'All Types of Cooler on Rent — Welcome Offer by RentBigBazar',
+    subtitle: 'Powerful cooling, reliable service & affordable summer rentals.',
     ctaLink: '/rent/air-coolers',
-    badge: 'New Rates',
   },
   {
-    id: 'ac-service-299',
-    image: '/images/newproductimages/ac-repair.jpeg',
-    title: 'AC Service @ ₹299',
-    subtitle: 'Same-day AC repair by certified technicians.',
-    ctaText: 'Book Service',
-    ctaLink: '/service/ac',
-    badge: 'Top Rated',
+    id: 'fridge-rentals-summer-offer',
+    image: '/banner/Fridge%20Rentals_%20Welcome%20Summer%20Offer.png',
+    title: 'All Types of Fridge on Rent — Welcome Summer Offer',
+    subtitle: 'Single door, double door & side-by-side refrigerators on rent.',
+    ctaLink: '/rent/refrigerators',
   },
   {
-    id: 'window-ac-plans',
-    image: '/images/product_images_v2/AC/1.5%20Ton%20windo.png',
-    title: 'Window AC Rentals',
-    subtitle: '1 Ton, 1.5 Ton and 2 Ton Window ACs with zero deposit.',
-    ctaText: 'View Window ACs',
-    ctaLink: '/rent/air-conditioners/window-ac',
-    badge: 'Save Big',
+    id: 'refrigerator-services',
+    image: '/banner/Refrigerator%20Services%20Professional%20Care%20Banner.png',
+    title: 'Complete Refrigerator Care — Repair, Installation, Maintenance & AMC',
+    subtitle: 'Gas refilling, compressor repair, deep cleaning & AMC plans.',
+    ctaLink: '/service/refrigerators',
   },
   {
-    id: 'amc-plans',
-    image: '/images/newproductimages/ac-annual-maintainace.jpeg',
-    title: 'Annual Maintenance Plans',
-    subtitle: 'Year-round AC care starting at ₹4,750.',
-    ctaText: 'See AMC Plans',
-    ctaLink: '/service/ac/amc',
-    badge: 'Best Value',
+    id: 'washing-machine-rentals',
+    image: '/banner/Washing%20Machine%20Rental%20Welcome%20Offer.png',
+    title: 'All Types of Washing Machine on Rent — Welcome Offer',
+    subtitle: 'Front load, top load & semi-automatic washing machines on rent.',
+    ctaLink: '/rent/washing-machines',
+  },
+  {
+    id: 'washing-machine-services',
+    image: '/banner/Washing%20Machine%20Services%20by%20RentBigBazar.png',
+    title: 'Complete Care for Your Washing Machine — RentBigBazar Services',
+    subtitle: 'Repair, installation, drum cleaning, leakage repair & AMC.',
+    ctaLink: '/service/washing-machines',
+  },
+  {
+    id: 'ac-technician-partner-program',
+    image: '/banner/AC%20Technician%20Partner%20Program%20Banner.png',
+    title: 'AC Technicians Wanted — Partner Program & Lead Packages',
+    subtitle: 'Join the RentBigBazar Technician Partner Network.',
+    ctaLink: '/contact/technician',
+  },
+  {
+    id: 'ac-technician-recruitment',
+    image: '/banner/AC%20Technician%20Partner%20Recruitment%20Banner.png',
+    title: 'AC Technicians Wanted — Get Regular AC Service Work',
+    subtitle: 'Register now to become an AC service partner.',
+    ctaLink: '/contact/technician',
+  },
+  {
+    id: 'fridge-technicians-wanted',
+    image: '/banner/Fridge%20Technicians%20Wanted.png',
+    title: 'Fridge Technicians Wanted — Get Regular Fridge Service Work',
+    subtitle: 'Partner with RentBigBazar for regular repair & installation calls.',
+    ctaLink: '/contact/technician',
+  },
+  {
+    id: 'washing-machine-technicians-wanted',
+    image: '/banner/Washing%20Machine%20Technicians%20Wanted%20Banner.png',
+    title: 'Washing Machine Technicians Wanted — Service Partner Network',
+    subtitle: 'Register for regular washing machine repair, maintenance & installation work.',
+    ctaLink: '/contact/technician',
   },
 ];
